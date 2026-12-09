@@ -15,5 +15,13 @@ resource "aws_mskconnect_custom_plugin" "mskconnect_custom_plugins" {
       object_version = each.value.location.s3.object_version
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
